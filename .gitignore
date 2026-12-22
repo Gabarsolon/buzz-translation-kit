@@ -1,0 +1,17 @@
+# Never commit game data
+*.iso
+*.PAK
+*.pkg
+strings.json
+extracted/
+dump/
+src/
+
+__pycache__/
+*.pyc
+dist/
+build/
+*.spec
+*.exe
+*.zip
+*.part

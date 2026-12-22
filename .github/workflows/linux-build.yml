@@ -1,0 +1,28 @@
+name: linux-build
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the Linux build to
+        required: true
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-tk python3-venv xvfb
+      - run: |
+          /usr/bin/python3 -m venv venv
+          venv/bin/pip install pyinstaller
+          venv/bin/pyinstaller --onefile --name BuzzRomanianPatcher --add-data "$PWD/patcher/patches:patches" patcher/patcher.py
+      - name: Smoke test
+        run: ./dist/BuzzRomanianPatcher --help
+      - run: |
+          cp dist/BuzzRomanianPatcher BuzzRomanianPatcher-linux-x86_64
+          tar -czf BuzzRomanianPatcher-$TAG-linux-x86_64.tar.gz -C dist BuzzRomanianPatcher -C .. README.md LICENSE
+          gh release upload "$TAG" BuzzRomanianPatcher-linux-x86_64 BuzzRomanianPatcher-$TAG-linux-x86_64.tar.gz --clobber

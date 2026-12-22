@@ -1,0 +1,44 @@
+# File formats
+
+Worked out from the PAL discs of the two games here. Other Buzz! titles may differ.
+
+## Disc
+ISO 9660. `.PAK` files are zip archives with stored (uncompressed) entries. The
+game streams from fixed sectors, so files must keep their positions. Both discs
+have a run of unused zero sectors where a grown PAK can be moved
+(`toolkit/iso.py` reads and rewrites directory records).
+
+## String tables
+`.hdr`
+- u16 BE `0x00FF`
+- u32 BE string count
+- u32 BE total symbols (characters plus one terminator per string)
+- records of u16 LE character code + u32 BE frequency, ascending by (frequency, code)
+- u16 BE `0x00FE`
+
+`.hst`: each string Huffman coded on its own, ended by symbol `0xFEFE`, padded
+to a byte boundary, MSB first. The tree is the classic two-smallest merge in
+`.hdr` order; the first node popped takes bit 0.
+
+`.str` (where present): UTF-16LE with BOM, CRLF separated.
+
+`.ndx`: `<signed 32-bit hash> <1-based index>` lines. Keys do not change when
+translating.
+
+Implementation: `toolkit/relentless.py`.
+
+## Fonts (`Font_EUR.rp2`, in `MITEVIRW.PAK`)
+RenderWare texture dictionary followed by five named fonts, each bound to one
+atlas: `Default`, `GeneralLarge`, `ExtraLarge`, `RoundInstructionsSmall`,
+`RoundInstructionsLarge`.
+
+- Font data starts at signature `2d 00 02 1c 01 00 00 01`; declared chunk sizes
+  are not reliable.
+- Glyph metrics are unaligned 21-byte records: `f32 u0, v0, u1, v1, aspect; u8`.
+- PSMT8 atlases use the standard PS2 swizzle. PSMT4 uses the same pattern on
+  nibbles, low nibble first.
+- 256-entry palettes are tiled: in each block of 32, entries 8-15 and 16-23 swap.
+  Alpha runs 0..128.
+- `RoundInstructionsLarge` can only address U+00A1..U+00DF.
+
+Implementation: `toolkit/rwfont.py`, `toolkit/fontmap.py`.
