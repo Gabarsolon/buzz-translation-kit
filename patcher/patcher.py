@@ -127,7 +127,8 @@ def gui(initial=''):
 def main():
     if len(sys.argv) == 1:
         return gui()
-    if getattr(sys, 'frozen', False) and len(sys.argv) == 2:   # ISO dragged onto the exe
+    if (sys.platform == 'win32' and getattr(sys, 'frozen', False)
+            and len(sys.argv) == 2 and not sys.argv[1].startswith('-')):   # ISO dragged onto the exe
         return gui(sys.argv[1])
     ap = argparse.ArgumentParser(description='Patch a Buzz! PS2 ISO to Romanian.')
     ap.add_argument('iso')
