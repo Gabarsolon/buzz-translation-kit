@@ -35,3 +35,6 @@ cmp test.iso translated.iso                    # a patch is good only if this is
 `patcher/` uses only the Python standard library.
 
 The Linux binary is built by `.github/workflows/linux-build.yml` (run it with the release tag).
+
+- `toolkit/patch_font.py` and `toolkit/vgp.py` handle fonts and speech.
+- Never commit or release voice clips, voice models or translated audio: the voices belong to real people.

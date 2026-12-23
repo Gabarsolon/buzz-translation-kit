@@ -41,4 +41,23 @@ atlas: `Default`, `GeneralLarge`, `ExtraLarge`, `RoundInstructionsSmall`,
   Alpha runs 0..128.
 - `RoundInstructionsLarge` can only address U+00A1..U+00DF.
 
-Implementation: `toolkit/rwfont.py`, `toolkit/fontmap.py`.
+- A glyph drawn into the slot of a wider letter needs its `u1` and `aspect` reduced, or a gap shows
+  after it in running text.
+
+Implementation: `toolkit/rwfont.py`, `toolkit/fontmap.py`, `toolkit/patch_font.py`.
+
+## Speech (`*SPEAK.PAK`, `.vgp` clips)
+Seen on the two discs here. PS-ADPCM, mono, 22,050 Hz, no file header.
+
+- Blocks of 2336 bytes: 2304 bytes of 16-byte ADPCM frames (flag byte 0), then 16 little-endian
+  int16: the last decoded sample before this block, the one before it, 12 zeros, the number of valid
+  samples if this is the last block (else 0), and 278. A player that treats those 32 bytes as audio
+  produces a click every block.
+- The archive is a stored zip. Every clip's data starts on a sector boundary, and the padding comes
+  **before** the local header, whose extra field is empty. The game reads at header offset + 30 + name
+  length: padding through the local extra field (the usual alignment trick) gives loud noise in game.
+- A packer should rebuild the retail archive byte for byte when nothing is replaced.
+- A grown archive can be moved into free sectors by changing its directory record only (confirmed in
+  game on the Schools Quiz).
+
+Implementation: `toolkit/vgp.py`.

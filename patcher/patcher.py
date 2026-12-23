@@ -37,7 +37,7 @@ def detect(iso_path):
     size = os.path.getsize(iso_path)
     for p in sorted(glob.glob(os.path.join(patch_dir(), '*.bzp'))):
         head, body = read_patch(p)
-        if head['size'] == size and digest(iso_path, head['sources']) == head['source_sha256']:
+        if head['size'] <= size and digest(iso_path, head['sources']) == head['source_sha256']:
             return head, body
     raise ValueError('This image does not match any supported game dump. '
                      'Use an unmodified dump of a game listed in the README.')
