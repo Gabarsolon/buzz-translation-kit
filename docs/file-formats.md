@@ -42,7 +42,8 @@ atlas: `Default`, `GeneralLarge`, `ExtraLarge`, `RoundInstructionsSmall`,
 - `RoundInstructionsLarge` can only address U+00A1..U+00DF.
 
 - A glyph drawn into the slot of a wider letter needs its `u1` and `aspect` reduced, or a gap shows
-  after it in running text.
+  after it in running text. Clear the pixels between the new and the old width, or the edge of the old
+  letter shows as a thin line beside the new one.
 
 Implementation: `toolkit/rwfont.py`, `toolkit/fontmap.py`, `toolkit/patch_font.py`.
 

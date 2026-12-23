@@ -10,4 +10,4 @@
 - Record size: 5 strings, except `qfactfiction` (2) and `qcompare` (1).
 - `Font_EUR.rp2` is byte-identical to the Schools Quiz one.
 
-Status: built and verified on disc level. **Not yet booted or play-tested.**
+Status: built and verified on disc level. Played in game; questions only partly play-tested.

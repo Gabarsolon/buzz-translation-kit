@@ -39,10 +39,12 @@ def patch_font(blob):
 
         # S-comma and T-comma live in the cells of wider letters (C-cedilla, Y-acute): narrow those
         # glyphs to the width of S and T, or a gap shows after them in running text.
+        leftovers = []
         for new_key, letter, cp in (('Scomma', 'S', 0xC7), ('Tcomma', 'T', 0xDD)):
             x0, y0, x1, y1 = boxes[new_key]
             width = boxes[letter][2] - boxes[letter][0]
             if width < x1 - x0:
+                leftovers.append((x0 + width, y0, x1, y1))
                 boxes[new_key] = (x0, y0, x0 + width, y1)
                 o = mb + fontmap.METRIC_STRIDE * fontmap.glyph_of(b, hdr, cp)
                 u0, v0, u1, v1 = struct.unpack_from('<4f', blob, o)
@@ -53,6 +55,9 @@ def patch_font(blob):
         pal = t.palette(b)
         rep = {}
         RD.patch_atlas(img, pal, boxes, rep)
+        # wipe the rest of the old wide letter, or its edge shows as a line beside the new one
+        for x0, y0, x1, y1 in leftovers:
+            img[y0:y1, x0:x1] = 0
         # I-circumflex is a real glyph but its hat makes it much wider than I in the instruction faces,
         # which shows as a gap inside a word: squeeze the hat over a plain I and narrow the glyph.
         i_box, ic_box = box(0x49), box(0xCE)

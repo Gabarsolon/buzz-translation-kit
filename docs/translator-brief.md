@@ -10,6 +10,7 @@ helpers. Put corrections in `tr/<name>.fix.txt`.
 Record layouts:
 - 5 fields: question, CORRECT answer, wrong, wrong, wrong. Keep the order.
   Ordering rounds: the instruction, then 4 items in the correct order.
+  Alphabetical order: put the 4 items in the order of the TRANSLATED words.
 - 2 fields: fact-or-fiction statement, explanation.
 - 1 field: comparison question.
 

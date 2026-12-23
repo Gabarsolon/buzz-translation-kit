@@ -8,7 +8,7 @@ to translating these games with AI coding agents.
 | Game (Buzz! ...) | Serial | Translated | Status |
 |---|---|---|---|
 | The Schools Quiz | SCES-54941 | UI and all question rounds | Played: UI confirmed in game. Questions only partly play-tested. |
-| The Mega Quiz (En,Fr,Nl), English slot | SCES-54505 | UI and questions | Beta, not play-tested. |
+| The Mega Quiz (En,Fr,Nl), English slot | SCES-54505 | UI and questions | Played. Questions only partly play-tested. |
 | The Mega Quiz (Europe) | SCES-54496 | UI and questions | Beta, not play-tested. |
 | Brain of the World | SCES-55423 | UI and questions | Beta, not play-tested. |
 | The Big Quiz (v2.00) | SCES-53879 | UI and questions | Beta, not play-tested. |
